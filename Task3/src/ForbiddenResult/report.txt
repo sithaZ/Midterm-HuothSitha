@@ -1,0 +1,9 @@
+=== Forbidden Words Search Report ===
+Date: Fri Dec 12 09:38:29 GMT+07:00 2025
+
+--- Top 10 Forbidden Words ---
+password: 1
+secret: 1
+
+--- Processed Files ---
+File: password.txt | Size: 182 bytes | Replacements: 2

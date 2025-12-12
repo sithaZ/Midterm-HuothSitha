@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ForbiddenWordsController">
+    <VBox spacing="10" style="-fx-padding: 15;">
+        
+        <VBox spacing="5">
+            <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Forbidden Words (one per line):" />
+            <TextArea fx:id="forbiddenWordsArea" prefRowCount="5" promptText="Enter forbidden words, one per line..." wrapText="true" />
+            <HBox spacing="10">
+                <Button fx:id="loadWordsBtn" onAction="#onLoadWords" style="-fx-padding: 5 15;" text="Load from File" />
+            </HBox>
+        </VBox>
+        
+        <Separator />
+        
+        <VBox spacing="10">
+            <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Input &amp; Output Selection:" />
+            
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label minWidth="80.0" text="Source:" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="sourceFolderField" editable="true" promptText="Select a specific file OR a folder..." HBox.hgrow="ALWAYS" />
+                <Button fx:id="selectSourceFileBtn" onAction="#onSelectSourceFile" style="-fx-padding: 5 10;" text="Pick File" />
+                <Button fx:id="selectSourceFolderBtn" onAction="#onSelectSourceFolder" style="-fx-padding: 5 10;" text="Pick Folder" />
+            </HBox>
+            
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label minWidth="80.0" text="Destination:" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="destinationFolderField" editable="true" promptText="Select folder to save results..." HBox.hgrow="ALWAYS" />
+                <Button fx:id="selectDestBtn" onAction="#onSelectDestination" style="-fx-padding: 5 15;" text="Browse..." />
+            </HBox>
+        </VBox>
+        
+        <Separator />
+        
+        <HBox alignment="CENTER" spacing="15" style="-fx-padding: 10 0;">
+            <Button fx:id="startBtn" onAction="#onStart" style="-fx-font-size: 14px; -fx-padding: 10 30; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;" text="Start" />
+            <Button fx:id="pauseBtn" disable="true" onAction="#onPause" style="-fx-font-size: 14px; -fx-padding: 10 30; -fx-background-color: #FF9800; -fx-text-fill: white;" text="Pause" />
+            <Button fx:id="resumeBtn" disable="true" onAction="#onResume" style="-fx-font-size: 14px; -fx-padding: 10 30; -fx-background-color: #2196F3; -fx-text-fill: white;" text="Resume" />
+            <Button fx:id="stopBtn" disable="true" onAction="#onStop" style="-fx-font-size: 14px; -fx-padding: 10 30; -fx-background-color: #f44336; -fx-text-fill: white;" text="Stop" />
+        </HBox>
+        
+        <Separator />
+        
+        <VBox spacing="8" style="-fx-padding: 10; -fx-background-color: #f5f5f5; -fx-background-radius: 5;">
+            <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Progress:" />
+            
+            <Label fx:id="statusLabel" style="-fx-text-fill: #2196F3; -fx-font-size: 13px; -fx-font-weight: bold;" text="Ready" />
+            
+            <VBox spacing="3">
+                <Label style="-fx-font-size: 12px;" text="Overall Progress:" />
+                <ProgressBar fx:id="overallProgress" prefHeight="25" prefWidth="600" progress="0" />
+            </VBox>
+            
+            <VBox spacing="3">
+                <Label style="-fx-font-size: 12px;" text="Current File:" />
+                <ProgressBar fx:id="currentFileProgress" prefHeight="25" prefWidth="600" progress="0" />
+            </VBox>
+            
+            <GridPane hgap="20" style="-fx-padding: 10 0 0 0;" vgap="5">
+                <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Files Processed:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <Label fx:id="filesProcessedLabel" style="-fx-font-size: 12px;" text="0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                
+                <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Files with Forbidden Words:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <Label fx:id="filesFoundLabel" style="-fx-font-size: 12px;" text="0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                
+                <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Total Replacements:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <Label fx:id="totalReplacementsLabel" style="-fx-font-size: 12px;" text="0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <columnConstraints>
+                   <ColumnConstraints />
+                   <ColumnConstraints />
+                </columnConstraints>
+                <rowConstraints>
+                   <RowConstraints />
+                   <RowConstraints />
+                   <RowConstraints />
+                </rowConstraints>
+            </GridPane>
+        </VBox>
+        
+        <Separator />
+        
+        <VBox spacing="5" VBox.vgrow="ALWAYS">
+            <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Results:" />
+            <TextArea fx:id="resultsArea" editable="false" prefRowCount="15" promptText="Results will appear here after processing..." style="-fx-font-family: 'Courier New'; -fx-font-size: 11px;" wrapText="true" VBox.vgrow="ALWAYS" />
+        </VBox>
+        
+    </VBox>
+</ScrollPane>
